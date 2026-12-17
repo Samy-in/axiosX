@@ -530,7 +530,7 @@ declare namespace axios {
 
   interface AxiosRequestConfig<D = any, P = any> {
     url?: string;
-    method?: Method | string;
+    method?: Method | (string & {});
     baseURL?: string;
     allowAbsoluteUrls?: boolean;
     transformRequest?: AxiosRequestTransformer | AxiosRequestTransformer[];
@@ -547,7 +547,7 @@ declare namespace axios {
     adapter?: AxiosAdapterConfig | AxiosAdapterConfig[];
     auth?: AxiosBasicCredentials;
     responseType?: ResponseType;
-    responseEncoding?: responseEncoding | string;
+    responseEncoding?: responseEncoding | (string & {});
     xsrfCookieName?: string;
     xsrfHeaderName?: string;
     onUploadProgress?: (progressEvent: AxiosProgressEvent) => void;
